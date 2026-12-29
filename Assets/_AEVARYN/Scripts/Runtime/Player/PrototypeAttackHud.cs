@@ -6,6 +6,8 @@ namespace AEVARYN.Player
     public sealed class PrototypeAttackHud : MonoBehaviour
     {
         [SerializeField] private PrototypePlayerAttack attack;
+        public void SetAttack(PrototypePlayerAttack value) => attack = value;
+
         private GUIStyle _buttonStyle;
         private GUIStyle _labelStyle;
 
