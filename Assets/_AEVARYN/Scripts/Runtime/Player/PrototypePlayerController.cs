@@ -11,6 +11,7 @@ namespace AEVARYN.Player
         private CharacterController _controller;
         private Vector2 _touchMove;
         private float _verticalVelocity;
+        private Vector2 _moveOrigin;
         private int _moveFinger = -1;
         private int _lookFinger = -1;
         private Vector2 _lookDelta;
@@ -31,15 +32,14 @@ namespace AEVARYN.Player
                 if (touch.phase == TouchPhase.Began)
                 {
                     if (touch.position.x < Screen.width * 0.48f && _moveFinger == -1)
-                        _moveFinger = touch.fingerId;
+                    { _moveFinger = touch.fingerId; _moveOrigin = touch.position; }
                     else if (_lookFinger == -1)
                         _lookFinger = touch.fingerId;
                 }
 
                 if (touch.fingerId == _moveFinger)
                 {
-                    Vector2 origin = new Vector2(Screen.width * 0.20f, Screen.height * 0.18f);
-                    Vector2 delta = (touch.position - origin) / (Screen.height * 0.13f);
+                    Vector2 delta = (touch.position - _moveOrigin) / (Screen.height * 0.13f);
                     _touchMove = Vector2.ClampMagnitude(delta, 1f);
                     if (touch.phase == TouchPhase.Ended || touch.phase == TouchPhase.Canceled)
                     { _moveFinger = -1; _touchMove = Vector2.zero; }
