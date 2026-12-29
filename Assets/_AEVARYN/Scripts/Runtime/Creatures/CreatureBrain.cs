@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.AI;
 using AEVARYN.Combat;
 
 namespace AEVARYN.Creatures
@@ -19,6 +20,7 @@ namespace AEVARYN.Creatures
         [SerializeField] private float turnSpeed = 8f;
 
         private HealthComponent _health;
+        private NavMeshAgent _agent;
         private Vector3 _spawnPosition;
         private int _patrolIndex;
         private float _nextAttackTime;
@@ -27,6 +29,8 @@ namespace AEVARYN.Creatures
         private void Awake()
         {
             _health = GetComponent<HealthComponent>();
+            _agent = GetComponent<NavMeshAgent>();
+            if (_agent != null) _agent.speed = moveSpeed;
             _spawnPosition = transform.position;
             if (_health != null) _health.Died += HandleDeath;
         }
@@ -79,6 +83,14 @@ namespace AEVARYN.Creatures
 
         private void MoveTo(Vector3 position)
         {
+            if (_agent != null && _agent.enabled && _agent.isOnNavMesh)
+            {
+                _agent.speed = moveSpeed;
+                _agent.isStopped = false;
+                _agent.SetDestination(position);
+                return;
+            }
+
             Vector3 delta = position - transform.position;
             delta.y = 0f;
             if (delta.sqrMagnitude < 0.01f) return;
@@ -90,12 +102,17 @@ namespace AEVARYN.Creatures
 
         private void TryAttack(float distance)
         {
+            if (_agent != null && _agent.enabled && _agent.isOnNavMesh) _agent.isStopped = true;
             if (target == null || distance > attackRange || Time.time < _nextAttackTime) return;
             var health = target.GetComponentInParent<HealthComponent>();
             if (health != null) health.ApplyDamage(attackDamage);
             _nextAttackTime = Time.time + attackCooldown;
         }
 
-        private void HandleDeath() => State = CreatureState.Dead;
+        private void HandleDeath()
+        {
+            State = CreatureState.Dead;
+            if (_agent != null && _agent.enabled) _agent.isStopped = true;
+        }
     }
 }
