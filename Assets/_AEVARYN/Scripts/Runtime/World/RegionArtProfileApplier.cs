@@ -10,6 +10,7 @@ namespace AEVARYN.World
         private Color _previousFogColor;
         private float _previousFogDensity;
         private float _previousAmbientIntensity;
+        private bool _applied;
         private bool _previousFog;
 
         private void OnEnable()
@@ -27,16 +28,19 @@ namespace AEVARYN.World
             RenderSettings.fogDensity = profile.FogDensity;
             RenderSettings.ambientIntensity = profile.AmbientIntensity;
             DynamicGI.UpdateEnvironment();
+            _applied = true;
         }
 
         private void OnDisable()
         {
+            if (!_applied) return;
             RenderSettings.skybox = _previousSkybox;
             RenderSettings.fog = _previousFog;
             RenderSettings.fogColor = _previousFogColor;
             RenderSettings.fogDensity = _previousFogDensity;
             RenderSettings.ambientIntensity = _previousAmbientIntensity;
             DynamicGI.UpdateEnvironment();
+            _applied = false;
         }
     }
 }
