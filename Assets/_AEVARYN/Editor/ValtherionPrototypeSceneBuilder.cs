@@ -63,7 +63,7 @@ namespace AEVARYN.EditorTools
             controller.radius = 0.42f;
             controller.center = Vector3.zero;
             var playerHealth = player.AddComponent<HealthComponent>();
-            playerHealth.SetMaxHealth(150f, false);
+            playerHealth.SetMaxHealth(150f, true);
             player.AddComponent<PrototypePlayerController>();
             player.AddComponent<PrototypePlayerAttack>();
 
