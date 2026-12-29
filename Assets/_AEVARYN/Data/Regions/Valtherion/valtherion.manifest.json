@@ -1,0 +1,317 @@
+{
+  "schemaVersion": 1,
+  "region": {
+    "id": "REG_VAL",
+    "name": "Valtherion",
+    "minLevel": 1,
+    "maxLevel": 20,
+    "npcLaunchCount": 20,
+    "npcReservedCapacity": 10,
+    "creatureSpeciesCount": 27
+  },
+  "scenarios": [
+    {
+      "id": "SCN_VAL_001",
+      "name": "Ciudad de Valtherion",
+      "sceneKey": "VAL_Capital",
+      "recommendedLevel": 1,
+      "isDungeon": false,
+      "visualBrief": "Capital de piedra clara, tejados azules y dorados, castillo dominante, murallas, plazas, mercado y estandartes reales."
+    },
+    {
+      "id": "SCN_VAL_002",
+      "name": "Brumaverde",
+      "sceneKey": "VAL_Brumaverde",
+      "recommendedLevel": 1,
+      "isDungeon": false,
+      "visualBrief": "Pradera boscosa inicial, bruma baja matinal, hierba húmeda, robles, flores silvestres y ruinas discretas."
+    },
+    {
+      "id": "SCN_VAL_003",
+      "name": "Robledal Antiguo",
+      "sceneKey": "VAL_Robledal",
+      "recommendedLevel": 4,
+      "isDungeon": false,
+      "visualBrief": "Robles ancestrales, raíces expuestas, claros de luz, musgo, hongos y santuarios naturales."
+    },
+    {
+      "id": "SCN_VAL_004",
+      "name": "Llanuras de Eldoria",
+      "sceneKey": "VAL_Eldoria",
+      "recommendedLevel": 6,
+      "isDungeon": false,
+      "visualBrief": "Llanuras abiertas, hierba dorada y verde, colinas, molinos y calzadas antiguas."
+    },
+    {
+      "id": "SCN_VAL_005",
+      "name": "Colinas de los Susurros",
+      "sceneKey": "VAL_WhisperHills",
+      "recommendedLevel": 9,
+      "isDungeon": false,
+      "visualBrief": "Colinas onduladas, rocas erosionadas, árboles inclinados, niebla distante y monolitos."
+    },
+    {
+      "id": "SCN_VAL_006",
+      "name": "Río de Cristal",
+      "sceneKey": "VAL_CrystalRiver",
+      "recommendedLevel": 12,
+      "isDungeon": false,
+      "visualBrief": "Río transparente, reflejos azulados, cascadas, puentes de piedra y cristales naturales."
+    },
+    {
+      "id": "SCN_VAL_007",
+      "name": "Fortaleza Abandonada",
+      "sceneKey": "VAL_AbandonedFortress",
+      "recommendedLevel": 15,
+      "isDungeon": false,
+      "visualBrief": "Fortaleza real en ruinas, piedra clara agrietada, estandartes desgarrados, patios y torres derrumbadas."
+    },
+    {
+      "id": "SCN_VAL_008",
+      "name": "Catacumbas del Rey",
+      "sceneKey": "VAL_KingCatacombs",
+      "recommendedLevel": 18,
+      "isDungeon": true,
+      "visualBrief": "Necrópolis subterránea, criptas reales, sarcófagos, relieves de memoria y antorchas azuladas."
+    }
+  ],
+  "npcs": [
+    {
+      "id": "NPC_VAL_001",
+      "name": "Aldric"
+    },
+    {
+      "id": "NPC_VAL_002",
+      "name": "Elowen"
+    },
+    {
+      "id": "NPC_VAL_003",
+      "name": "Garrick"
+    },
+    {
+      "id": "NPC_VAL_004",
+      "name": "Miriel"
+    },
+    {
+      "id": "NPC_VAL_005",
+      "name": "Capitán Edric"
+    },
+    {
+      "id": "NPC_VAL_006",
+      "name": "Seraphine"
+    },
+    {
+      "id": "NPC_VAL_007",
+      "name": "Thoren"
+    },
+    {
+      "id": "NPC_VAL_008",
+      "name": "Lysandra"
+    },
+    {
+      "id": "NPC_VAL_009",
+      "name": "Borin"
+    },
+    {
+      "id": "NPC_VAL_010",
+      "name": "Evelia"
+    },
+    {
+      "id": "NPC_VAL_011",
+      "name": "Maelor"
+    },
+    {
+      "id": "NPC_VAL_012",
+      "name": "Kaelen"
+    },
+    {
+      "id": "NPC_VAL_013",
+      "name": "Roswyn"
+    },
+    {
+      "id": "NPC_VAL_014",
+      "name": "Darius"
+    },
+    {
+      "id": "NPC_VAL_015",
+      "name": "Nessa"
+    },
+    {
+      "id": "NPC_VAL_016",
+      "name": "Ormund"
+    },
+    {
+      "id": "NPC_VAL_017",
+      "name": "Vaelis"
+    },
+    {
+      "id": "NPC_VAL_018",
+      "name": "Brynn"
+    },
+    {
+      "id": "NPC_VAL_019",
+      "name": "Isolde"
+    },
+    {
+      "id": "NPC_VAL_020",
+      "name": "Rowan"
+    }
+  ],
+  "reservedNpcIds": [
+    "NPC_VAL_021",
+    "NPC_VAL_022",
+    "NPC_VAL_023",
+    "NPC_VAL_024",
+    "NPC_VAL_025",
+    "NPC_VAL_026",
+    "NPC_VAL_027",
+    "NPC_VAL_028",
+    "NPC_VAL_029",
+    "NPC_VAL_030"
+  ],
+  "creatures": [
+    {
+      "id": "MON_VAL_001",
+      "approvedVisualSheetRequired": true
+    },
+    {
+      "id": "MON_VAL_002",
+      "approvedVisualSheetRequired": true
+    },
+    {
+      "id": "MON_VAL_003",
+      "approvedVisualSheetRequired": true
+    },
+    {
+      "id": "MON_VAL_004",
+      "approvedVisualSheetRequired": true
+    },
+    {
+      "id": "MON_VAL_005",
+      "approvedVisualSheetRequired": true
+    },
+    {
+      "id": "MON_VAL_006",
+      "approvedVisualSheetRequired": true
+    },
+    {
+      "id": "MON_VAL_007",
+      "approvedVisualSheetRequired": true
+    },
+    {
+      "id": "MON_VAL_008",
+      "approvedVisualSheetRequired": true
+    },
+    {
+      "id": "MON_VAL_009",
+      "approvedVisualSheetRequired": true
+    },
+    {
+      "id": "MON_VAL_010",
+      "approvedVisualSheetRequired": true
+    },
+    {
+      "id": "MON_VAL_011",
+      "approvedVisualSheetRequired": true
+    },
+    {
+      "id": "MON_VAL_012",
+      "approvedVisualSheetRequired": true
+    },
+    {
+      "id": "MON_VAL_013",
+      "approvedVisualSheetRequired": true
+    },
+    {
+      "id": "MON_VAL_014",
+      "approvedVisualSheetRequired": true
+    },
+    {
+      "id": "MON_VAL_015",
+      "approvedVisualSheetRequired": true
+    },
+    {
+      "id": "MON_VAL_016",
+      "approvedVisualSheetRequired": true
+    },
+    {
+      "id": "MON_VAL_017",
+      "approvedVisualSheetRequired": true
+    },
+    {
+      "id": "MON_VAL_018",
+      "approvedVisualSheetRequired": true
+    },
+    {
+      "id": "MON_VAL_019",
+      "approvedVisualSheetRequired": true
+    },
+    {
+      "id": "MON_VAL_020",
+      "approvedVisualSheetRequired": true
+    },
+    {
+      "id": "MON_VAL_021",
+      "approvedVisualSheetRequired": true
+    },
+    {
+      "id": "MON_VAL_022",
+      "approvedVisualSheetRequired": true
+    },
+    {
+      "id": "MON_VAL_023",
+      "approvedVisualSheetRequired": true
+    },
+    {
+      "id": "MON_VAL_024",
+      "approvedVisualSheetRequired": true
+    },
+    {
+      "id": "MON_VAL_025",
+      "approvedVisualSheetRequired": true
+    },
+    {
+      "id": "MON_VAL_026",
+      "approvedVisualSheetRequired": true
+    },
+    {
+      "id": "MON_VAL_027",
+      "approvedVisualSheetRequired": true
+    }
+  ],
+  "regionalBosses": [
+    {
+      "id": "BOSS_VAL_MALAKAR",
+      "name": "Malakar — Rey Sepultado",
+      "arenaScenarioId": "SCN_VAL_008"
+    },
+    {
+      "id": "BOSS_VAL_DRAGON_RUINS",
+      "name": "Dragón de las Ruinas",
+      "arenaScenarioId": "SCN_VAL_007"
+    },
+    {
+      "id": "BOSS_VAL_ROOT_QUEEN",
+      "name": "Reina de las Raíces",
+      "arenaScenarioId": "SCN_VAL_003"
+    },
+    {
+      "id": "BOSS_VAL_CORRUPT_TREANT",
+      "name": "Treant Corrompido",
+      "arenaScenarioId": "SCN_VAL_005"
+    }
+  ],
+  "dungeonBosses": [
+    {
+      "id": "BOSS_VAL_MALAKAR",
+      "name": "Malakar — Rey Sepultado",
+      "sameIdentityAsRegionalBoss": true
+    }
+  ],
+  "notes": [
+    "NPC_VAL_005 Capitán Edric y el jefe de mazmorra Edric son la misma identidad.",
+    "Malakar en la región y en Catacumbas es la misma identidad, no un personaje duplicado.",
+    "Los nombres y fichas individuales de MON_VAL_001–027 deben importarse desde el catálogo visual aprobado; no se inventan en este manifiesto.",
+    "Los IDs reservados de NPC no se instancian en la versión inicial."
+  ]
+}
