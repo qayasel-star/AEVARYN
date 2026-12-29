@@ -6,8 +6,6 @@ namespace AEVARYN.World
     public sealed class RegionArtProfileApplier : MonoBehaviour
     {
         [SerializeField] private RegionArtProfile profile;
-        [SerializeField] private Light sun;
-
         private Material _previousSkybox;
         private Color _previousFogColor;
         private float _previousFogDensity;
