@@ -91,9 +91,30 @@ namespace AEVARYN.World
                 if (NpcIds[i] != $"NPC_VAL_{i + 1:000}" || string.IsNullOrWhiteSpace(NpcNames[i]))
                 { error = $"Invalid Valtherion NPC record at index {i}."; return false; }
 
+            var contentIds = new HashSet<string>(StringComparer.Ordinal);
+            foreach (var id in NpcIds)
+                if (!contentIds.Add(id)) { error = $"Duplicate NPC ID: {id}"; return false; }
+            foreach (var id in ReservedNpcIds)
+                if (!contentIds.Add(id)) { error = $"Reserved NPC ID collides: {id}"; return false; }
+            foreach (var id in CreatureIds)
+                if (!contentIds.Add(id)) { error = $"Duplicate creature ID: {id}"; return false; }
+
+            for (int i = 0; i < CreatureIds.Length; i++)
+                if (CreatureIds[i] != $"MON_VAL_{i + 1:000}")
+                { error = $"Invalid Valtherion creature ID at index {i}."; return false; }
+
+            for (int i = 0; i < ReservedNpcIds.Length; i++)
+                if (ReservedNpcIds[i] != $"NPC_VAL_{i + 21:000}")
+                { error = $"Invalid reserved Valtherion NPC ID at index {i}."; return false; }
+
             foreach (var boss in RegionalBosses)
                 if (!Scenarios.Any(s => s.Id == boss.ArenaScenarioId))
                 { error = $"Boss {boss.BossId} references an unknown arena."; return false; }
+
+            var bossIds = new HashSet<string>(StringComparer.Ordinal);
+            foreach (var boss in RegionalBosses)
+                if (boss == null || string.IsNullOrWhiteSpace(boss.BossId) || !bossIds.Add(boss.BossId))
+                { error = "Valtherion contains a missing or duplicate boss ID."; return false; }
 
             error = null;
             return true;
