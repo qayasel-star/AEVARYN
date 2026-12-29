@@ -87,10 +87,7 @@ namespace AEVARYN.EditorTools
 
             var attackHud = new GameObject("PrototypeHUD");
             var hud = attackHud.AddComponent<PrototypeAttackHud>();
-            hud.SendMessage("SetAttack", player.GetComponent<PrototypePlayerAttack>(), SendMessageOptions.DontRequireReceiver);
-            var field = typeof(PrototypeAttackHud).GetField("attack",
-                System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
-            field?.SetValue(hud, player.GetComponent<PrototypePlayerAttack>());
+            hud.SetAttack(player.GetComponent<PrototypePlayerAttack>());
 
             var sun = new GameObject("Valtherion_Sun").AddComponent<Light>();
             sun.type = LightType.Directional;
@@ -102,6 +99,11 @@ namespace AEVARYN.EditorTools
             spawn.position = player.transform.position;
 
             EditorSceneManager.SaveScene(scene, ScenePath);
+            var sceneAsset = AssetDatabase.LoadAssetAtPath<SceneAsset>(ScenePath);
+            var buildScenes = new System.Collections.Generic.List<EditorBuildSettingsScene>(EditorBuildSettings.scenes);
+            if (!buildScenes.Exists(s => s.path == ScenePath))
+                buildScenes.Add(new EditorBuildSettingsScene(ScenePath, true));
+            EditorBuildSettings.scenes = buildScenes.ToArray();
             AssetDatabase.SaveAssets();
             EditorUtility.DisplayDialog("AEVARYN — Valtherion",
                 "Brumaverde playable prototype scene created. This is a greybox test scene, not final art. Press Play to test movement, camera, attack and enemy AI.",
