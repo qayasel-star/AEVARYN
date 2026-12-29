@@ -49,7 +49,9 @@ namespace AEVARYN.Creatures
             float targetDistance = target == null ? float.PositiveInfinity :
                 Vector3.Distance(transform.position, target.position);
 
-            if (target != null && targetDistance <= detectionRange)
+            if (target == null && (State == CreatureState.Chase || State == CreatureState.Attack))
+                State = CreatureState.Return;
+            else if (target != null && targetDistance <= detectionRange)
                 State = targetDistance <= attackRange ? CreatureState.Attack : CreatureState.Chase;
             else if (target != null && targetDistance > loseTargetRange && State != CreatureState.Return)
                 State = CreatureState.Return;
