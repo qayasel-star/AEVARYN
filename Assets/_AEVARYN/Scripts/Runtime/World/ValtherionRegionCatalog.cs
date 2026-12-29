@@ -108,8 +108,8 @@ namespace AEVARYN.World
                 { error = $"Invalid reserved Valtherion NPC ID at index {i}."; return false; }
 
             foreach (var boss in RegionalBosses)
-                if (!Scenarios.Any(s => s.Id == boss.ArenaScenarioId))
-                { error = $"Boss {boss.BossId} references an unknown arena."; return false; }
+                if (boss == null || !Scenarios.Any(s => s.Id == boss.ArenaScenarioId))
+                { error = "A Valtherion boss references a missing or unknown arena."; return false; }
 
             var bossIds = new HashSet<string>(StringComparer.Ordinal);
             foreach (var boss in RegionalBosses)
