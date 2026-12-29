@@ -39,7 +39,7 @@ namespace AEVARYN.Quests
             if (string.IsNullOrWhiteSpace(targetId) || count <= 0 ||
                 !_byTarget.TryGetValue(targetId, out var quests)) return;
             for (int i = quests.Count - 1; i >= 0; i--)
-                quests[i].AddProgress(targetId, count);
+                quests[i].AddProgressForTarget(targetId, count);
         }
     }
 }
