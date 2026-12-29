@@ -10,6 +10,7 @@ namespace AEVARYN.Quests
     public sealed class QuestObjectiveProgress
     {
         public string ObjectiveId;
+        public string TargetContentId;
         public int Current;
         public int Required;
         public bool IsComplete => Current >= Required;
@@ -34,6 +35,7 @@ namespace AEVARYN.Quests
                         _objectives[objective.ObjectiveId] = new QuestObjectiveProgress
                         {
                             ObjectiveId = objective.ObjectiveId,
+                            TargetContentId = objective.TargetContentId,
                             Current = Math.Max(0, objective.Current),
                             Required = Math.Max(1, objective.Required)
                         };
@@ -57,6 +59,23 @@ namespace AEVARYN.Quests
                 return false;
 
             objective.Current = Math.Min(objective.Required, objective.Current + amount);
+            EvaluateCompletion();
+            Changed?.Invoke(this);
+            return true;
+        }
+
+        public bool AddProgressForTarget(string targetContentId, int amount = 1)
+        {
+            if (State != QuestState.Active || string.IsNullOrWhiteSpace(targetContentId) || amount <= 0)
+                return false;
+            bool changed = false;
+            foreach (var objective in _objectives.Values)
+            {
+                if (objective.TargetContentId != targetContentId || objective.IsComplete) continue;
+                objective.Current = Math.Min(objective.Required, objective.Current + amount);
+                changed = true;
+            }
+            if (!changed) return false;
             EvaluateCompletion();
             Changed?.Invoke(this);
             return true;
