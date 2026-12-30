@@ -1,40 +1,56 @@
 using UnityEngine;
-using AEVARYN.Core;
-using AEVARYN.Character;
 
 namespace AEVARYN.Player
 {
+    /// <summary>Standalone offline XP progression for prototype integration; final curve remains data-tunable.</summary>
     public sealed class ExperienceRewardReceiver : MonoBehaviour
     {
-        [SerializeField, Min(0)] private int initialLevel = 1;
+        [SerializeField, Range(1,100)] private int initialLevel = 1;
         [SerializeField, Min(0)] private long initialExperience;
-        private CharacterProgression _progression;
-        private GameEventBus _events;
+        [SerializeField, Min(1)] private int maxLevel = 100;
+        private long _experience;
 
-        public int Level => _progression != null ? _progression.Level : initialLevel;
-        public long Experience => _progression != null ? _progression.Experience : initialExperience;
-        public long ExperienceToNextLevel => _progression != null ? _progression.ExperienceToNextLevel : 0;
-        public event System.Action<int, int> LevelChanged;
+        public int Level { get; private set; }
+        public long Experience => _experience;
+        public long ExperienceToNextLevel => Level >= maxLevel ? 0 :
+            RequiredTotalExperience(Level + 1) - _experience;
+        public event System.Action<int,int> LevelChanged;
 
         private void Awake()
         {
-            _events = new GameEventBus();
-            _progression = new CharacterProgression(_events);
-            _progression.Restore(initialLevel, initialExperience);
-            _events.Subscribe<CharacterLevelChanged>(OnLevelChanged);
+            Level = Mathf.Clamp(initialLevel, 1, maxLevel);
+            _experience = System.Math.Max(0, initialExperience);
+            ReconcileLevel();
         }
 
         public void GrantExperience(long amount)
         {
-            if (_progression != null) _progression.AddExperience(amount);
+            if (amount <= 0 || Level >= maxLevel) return;
+            long cap = RequiredTotalExperience(maxLevel);
+            _experience = System.Math.Min(cap, _experience + amount);
+            ReconcileLevel();
         }
 
-        private void OnLevelChanged(CharacterLevelChanged evt) =>
-            LevelChanged?.Invoke(evt.PreviousLevel, evt.NewLevel);
-
-        private void OnDestroy()
+        public void Restore(int level, long experience)
         {
-            if (_events != null) _events.Unsubscribe<CharacterLevelChanged>(OnLevelChanged);
+            Level = Mathf.Clamp(level, 1, maxLevel);
+            _experience = System.Math.Max(0, System.Math.Min(RequiredTotalExperience(maxLevel), experience));
+            ReconcileLevel();
+        }
+
+        private void ReconcileLevel()
+        {
+            int previous = Level;
+            while (Level < maxLevel && _experience >= RequiredTotalExperience(Level + 1))
+                Level++;
+            if (Level != previous) LevelChanged?.Invoke(previous, Level);
+        }
+
+        private static long RequiredTotalExperience(int targetLevel)
+        {
+            if (targetLevel <= 1) return 0;
+            double n = targetLevel - 1;
+            return (long)System.Math.Round(100.0 * n * n * (1.0 + n / 35.0));
         }
     }
 }
