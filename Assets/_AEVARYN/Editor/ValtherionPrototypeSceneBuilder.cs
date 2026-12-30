@@ -7,6 +7,7 @@ using UnityEngine.SceneManagement;
 using AEVARYN.Combat;
 using AEVARYN.Creatures;
 using AEVARYN.Player;
+using AEVARYN.UI;
 
 namespace AEVARYN.EditorTools
 {
@@ -66,6 +67,10 @@ namespace AEVARYN.EditorTools
             playerHealth.SetMaxHealth(150f, true);
             player.AddComponent<PrototypePlayerController>();
             player.AddComponent<PrototypePlayerAttack>();
+            player.AddComponent<PlayerDodgeController>();
+            player.AddComponent<PlayerCombatActions>();
+            player.AddComponent<PlayerInteractionController>();
+            player.AddComponent<ExperienceRewardReceiver>();
 
             var enemy = GameObject.CreatePrimitive(PrimitiveType.Capsule);
             enemy.name = "Brumaverde_Wolf_Prototype";
@@ -88,6 +93,8 @@ namespace AEVARYN.EditorTools
             var attackHud = new GameObject("PrototypeHUD");
             var hud = attackHud.AddComponent<PrototypeAttackHud>();
             hud.SetAttack(player.GetComponent<PrototypePlayerAttack>());
+            var combatHud = attackHud.AddComponent<PrototypeCombatHud>();
+            // Runtime references are assigned by the HUD's public setup method.
 
             var sun = new GameObject("Valtherion_Sun").AddComponent<Light>();
             sun.type = LightType.Directional;
