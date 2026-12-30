@@ -66,19 +66,24 @@ namespace AEVARYN.EditorTools
 
             var animator=root.AddComponent<Animator>();
             animator.applyRootMotion=false;
-            var prefab=PrefabUtility.SaveAsPrefabAsset(root,RootPath+"/PF_VAL_Hero_Armored_01.prefab");
+            var prefabPath=RootPath+"/PF_VAL_Hero_Armored_01.prefab";
+            PrefabUtility.SaveAsPrefabAsset(root,prefabPath);
             UnityEngine.Object.DestroyImmediate(root);
 
             var clips=new Dictionary<string,AnimationClip>();
-            clips["Idle"]=Clip("AN_VAL_Hero_Idle",1.6f,new[]{new Track("Hips",Axis.Y,.0f,.025f),new Track("Chest",Axis.Z,-2f,2f)});
-            clips["Run"]=Clip("AN_VAL_Hero_Run",.72f,new[]{new Track("LeftLeg",Axis.X,-34f,34f),new Track("RightLeg",Axis.X,34f,-34f),new Track("LeftArm",Axis.X,28f,-28f),new Track("RightArm",Axis.X,-28f,28f),new Track("Hips",Axis.Y,0f,.07f)});
-            clips["Attack"]=Clip("AN_VAL_Hero_Attack",.82f,new[]{new Track("Chest",Axis.Y,-18f,24f),new Track("RightArm",Axis.X,-45f,38f),new Track("RightForearm",Axis.X,-20f,-95f),new Track("Sword",Axis.Z,-15f,28f)});
-            clips["Dodge"]=Clip("AN_VAL_Hero_Dodge",.55f,new[]{new Track("Hips",Axis.X,0f,-28f),new Track("Hips",Axis.Y,0f,.18f),new Track("Chest",Axis.X,0f,22f)});
-            clips["Death"]=Clip("AN_VAL_Hero_Death",1.25f,new[]{new Track("Hips",Axis.X,0f,78f),new Track("Chest",Axis.X,0f,-24f),new Track("LeftArm",Axis.Z,0f,-55f),new Track("RightArm",Axis.Z,0f,55f)});
+            clips["Idle"]=Clip("AN_VAL_Hero_Idle",1.6f,new[]{new Track("Hips",Axis.Y,.0f,.025f),new Track("Hips/Spine/Chest",Axis.Z,-2f,2f)});
+            clips["Run"]=Clip("AN_VAL_Hero_Run",.72f,new[]{new Track("Hips/LeftLeg",Axis.X,-34f,34f),new Track("Hips/RightLeg",Axis.X,34f,-34f),new Track("Hips/Spine/Chest/LeftArm",Axis.X,28f,-28f),new Track("Hips/Spine/Chest/RightArm",Axis.X,-28f,28f),new Track("Hips",Axis.Y,0f,.07f)});
+            clips["Attack"]=Clip("AN_VAL_Hero_Attack",.82f,new[]{new Track("Hips/Spine/Chest",Axis.Y,-18f,24f),new Track("Hips/Spine/Chest/RightArm",Axis.X,-45f,38f),new Track("Hips/Spine/Chest/RightArm/RightForearm",Axis.X,-20f,-95f),new Track("Hips/Spine/Chest/RightArm/RightForearm/Sword",Axis.Z,-15f,28f)});
+            clips["Dodge"]=Clip("AN_VAL_Hero_Dodge",.55f,new[]{new Track("Hips",Axis.X,0f,-28f),new Track("Hips",Axis.Y,0f,.18f),new Track("Hips/Spine/Chest",Axis.X,0f,22f)});
+            clips["Death"]=Clip("AN_VAL_Hero_Death",1.25f,new[]{new Track("Hips",Axis.X,0f,78f),new Track("Hips/Spine/Chest",Axis.X,0f,-24f),new Track("Hips/Spine/Chest/LeftArm",Axis.Z,0f,-55f),new Track("Hips/Spine/Chest/RightArm",Axis.Z,0f,55f)});
             var controller=AnimatorController.CreateAnimatorControllerAtPath(RootPath+"/AC_VAL_Hero.controller");
             controller.AddParameter("MoveSpeed",AnimatorControllerParameterType.Float);
             controller.AddParameter("Attack",AnimatorControllerParameterType.Trigger);
             controller.AddParameter("Dodge",AnimatorControllerParameterType.Trigger);
+            var prefabContents=PrefabUtility.LoadPrefabContents(prefabPath);
+            prefabContents.GetComponent<Animator>().runtimeAnimatorController=controller;
+            PrefabUtility.SaveAsPrefabAsset(prefabContents,prefabPath);
+            PrefabUtility.UnloadPrefabContents(prefabContents);
             var sm=controller.layers[0].stateMachine;
             var idle=sm.AddState("Idle"); idle.motion=clips["Idle"]; sm.defaultState=idle;
             var run=sm.AddState("Run"); run.motion=clips["Run"];
@@ -89,7 +94,7 @@ namespace AEVARYN.EditorTools
             var toIdle=run.AddTransition(idle); toIdle.hasExitTime=false; toIdle.AddCondition(AnimatorConditionMode.Less,"MoveSpeed",.12f);
             var atk=idle.AddTransition(attack); atk.hasExitTime=false; atk.AddCondition(AnimatorConditionMode.If,"Attack");
             var dodgeT=idle.AddTransition(dodge); dodgeT.hasExitTime=false; dodgeT.AddCondition(AnimatorConditionMode.If,"Dodge");
-            PrefabUtility.SaveAsPrefabAsset(prefab,RootPath+"/PF_VAL_Hero_Armored_01.prefab");
+            
             AssetDatabase.SaveAssets(); AssetDatabase.Refresh();
             Debug.Log("[AEVARYN] Hero rig, five editable clips and Animator Controller generated. Attach controller to prefab Animator and validate in Unity.");
         }
