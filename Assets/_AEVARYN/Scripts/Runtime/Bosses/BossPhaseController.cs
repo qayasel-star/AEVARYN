@@ -50,7 +50,7 @@ namespace AEVARYN.Bosses
             float ratio = current / maximum;
             for (int i = phases.Length - 1; i >= 0; i--)
             {
-                if (ratio > phases[i].EnterAtHealthRatio || i <= CurrentPhaseIndex) continue;
+                if (phases[i] == null || ratio > phases[i].EnterAtHealthRatio || i <= CurrentPhaseIndex) continue;
                 CurrentPhaseIndex = i;
                 string trigger = phases[i].AnimationPlaceholder.AnimatorTrigger;
                 if (animator != null && !string.IsNullOrWhiteSpace(trigger))
