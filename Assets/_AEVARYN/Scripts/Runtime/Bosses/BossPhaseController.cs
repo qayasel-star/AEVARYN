@@ -9,6 +9,7 @@ namespace AEVARYN.Bosses
     {
         [Range(0.01f, 1f)] public float EnterAtHealthRatio = 1f;
         public string PhaseName;
+        [Min(0f)] public float DamageMultiplier = 1f;
         public AnimatorStateInfoPlaceholder AnimationPlaceholder;
     }
 
