@@ -68,7 +68,8 @@ namespace AEVARYN.EditorTools
             player.AddComponent<PrototypePlayerController>();
             player.AddComponent<PrototypePlayerAttack>();
             player.AddComponent<PlayerDodgeController>();
-            player.AddComponent<PlayerCombatActions>();
+            var combatActions = player.AddComponent<PlayerCombatActions>();
+            combatActions.Configure(player.GetComponent<PlayerDodgeController>(), player.GetComponent<PlayerAnimationDriver>());
             player.AddComponent<PlayerInteractionController>();
             player.AddComponent<ExperienceRewardReceiver>();
 
@@ -94,7 +95,7 @@ namespace AEVARYN.EditorTools
             var hud = attackHud.AddComponent<PrototypeAttackHud>();
             hud.SetAttack(player.GetComponent<PrototypePlayerAttack>());
             var combatHud = attackHud.AddComponent<PrototypeCombatHud>();
-            // Runtime references are assigned by the HUD's public setup method.
+            combatHud.Configure(playerHealth, player.GetComponent<PlayerDodgeController>(), combatActions);
 
             var sun = new GameObject("Valtherion_Sun").AddComponent<Light>();
             sun.type = LightType.Directional;
