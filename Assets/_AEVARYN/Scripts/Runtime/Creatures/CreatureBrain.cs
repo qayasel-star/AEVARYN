@@ -53,6 +53,8 @@ namespace AEVARYN.Creatures
                 State = CreatureState.Return;
             else if (target != null && targetDistance <= detectionRange)
                 State = targetDistance <= attackRange ? CreatureState.Attack : CreatureState.Chase;
+            else if (target != null && targetDistance <= loseTargetRange && State == CreatureState.Attack)
+                State = CreatureState.Chase;
             else if (target != null && targetDistance > loseTargetRange && State != CreatureState.Return)
                 State = CreatureState.Return;
 
