@@ -7,7 +7,7 @@ namespace AEVARYN.Bosses
  [RequireComponent(typeof(HealthComponent))]
  public sealed class BossRewardOnDeath : MonoBehaviour
  {
-  [SerializeField] private string bossContentId="BOSS_VAL_001";
+  [SerializeField] private string bossContentId="BOSS_VAL_MALAKAR";
   [SerializeField,Min(0)] private long experienceReward=500;
   [SerializeField] private ExperienceRewardReceiver rewardReceiver;
   [SerializeField] private QuestProgressRelay questRelay;
