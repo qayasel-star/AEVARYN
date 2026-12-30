@@ -1,4 +1,5 @@
 using UnityEngine;
+using AEVARYN.Player;
 
 namespace AEVARYN.Combat
 {
@@ -14,6 +15,8 @@ namespace AEVARYN.Combat
         {
             if (Time.time < _nextAttack) return false;
             _nextAttack = Time.time + cooldown;
+            var animationDriver = GetComponent<PlayerAnimationDriver>();
+            if (animationDriver != null) animationDriver.PlayAttack();
             Vector3 origin = transform.position + Vector3.up;
             Vector3 center = origin + transform.forward * (range * 0.55f);
             Collider[] hits = Physics.OverlapSphere(center, range * 0.65f, targetLayers,
