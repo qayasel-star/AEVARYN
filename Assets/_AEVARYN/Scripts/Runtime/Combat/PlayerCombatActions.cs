@@ -31,7 +31,7 @@ namespace AEVARYN.Combat
         private bool TryAction(ref float readyAt, float cooldown, float damage, float staminaCost, bool area)
         {
             if (Time.time < readyAt) return false;
-            if (staminaCost > 0f && dodge != null && dodge.Stamina < staminaCost) return false;
+            if (staminaCost > 0f && (dodge == null || !dodge.TrySpendStamina(staminaCost))) return false;
             readyAt = Time.time + cooldown;
             if (animationDriver != null) animationDriver.PlayAttack();
             Vector3 center = transform.position + transform.forward * (range * 0.65f) + Vector3.up;
