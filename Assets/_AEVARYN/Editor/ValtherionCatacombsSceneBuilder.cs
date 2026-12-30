@@ -42,7 +42,7 @@ namespace AEVARYN.EditorTools
             BuildGate(root.transform,"SepulcherSeal",new Vector3(0,3f,50),new Vector3(7,6,.8f));
             BuildBossMarker(root.transform,new Vector3(0,0,66));
             var spawn=new GameObject("PLAYER_ENTRY");spawn.transform.SetParent(root.transform);spawn.transform.position=new Vector3(0,0,3);
-            var light=new GameObject("Moonlight_Fill");light.transform.SetParent(root.transform);var dl=light.AddComponent<DirectionalLight>();dl.intensity=.32f;light.transform.rotation=Quaternion.Euler(35,-25,0);
+            var light=new GameObject("Moonlight_Fill");light.transform.SetParent(root.transform);var dl=light.AddComponent<Light>();dl.type=LightType.Directional;dl.intensity=.32f;light.transform.rotation=Quaternion.Euler(35,-25,0);
             RenderSettings.ambientMode=UnityEngine.Rendering.AmbientMode.Flat;
             RenderSettings.ambientLight=new Color(.16f,.18f,.23f);
             EditorSceneManager.SaveScene(scene,ScenePath);
