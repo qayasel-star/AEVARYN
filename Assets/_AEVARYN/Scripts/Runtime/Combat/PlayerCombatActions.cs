@@ -22,6 +22,12 @@ namespace AEVARYN.Combat
         [SerializeField] private PlayerAnimationDriver animationDriver;
         private float _basicReady, _skillOneReady, _skillTwoReady, _ultimateReady;
 
+        public void Configure(PlayerDodgeController dodgeController, PlayerAnimationDriver driver)
+        {
+            dodge = dodgeController;
+            animationDriver = driver;
+        }
+
         public bool UseBasic() => TryAction(ref _basicReady, basicCooldown, basicDamage, 0f, false);
         public bool UseSkillOne() => TryAction(ref _skillOneReady, skillOneCooldown, skillOneDamage, skillOneCost, true);
         public bool UseSkillTwo() => TryAction(ref _skillTwoReady, skillTwoCooldown, skillTwoDamage, skillTwoCost, true);
