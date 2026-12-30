@@ -12,8 +12,9 @@ namespace AEVARYN.Quests
   {
    if(orderedQuests==null||orderedQuests.Length==0)return;
    for(int i=0;i<orderedQuests.Length;i++)
-    if(orderedQuests[i]!=null&&orderedQuests[i].State!=QuestState.Inactive){activeIndex=i;break;}
-   if(activeIndex<0&&activateFirstOnStart){activeIndex=0;orderedQuests[0]?.Activate();}
+    if(orderedQuests[i]!=null&&orderedQuests[i].State!=QuestState.RewardClaimed){activeIndex=i;break;}
+   if(activeIndex<0){activeIndex=orderedQuests.Length;return;}
+   if(orderedQuests[activeIndex].State==QuestState.Inactive&&activateFirstOnStart)orderedQuests[activeIndex].Activate();
   }
   private void Update()
   {
