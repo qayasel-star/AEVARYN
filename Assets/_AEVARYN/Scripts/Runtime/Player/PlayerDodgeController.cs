@@ -25,6 +25,15 @@ namespace AEVARYN.Player
         public float MaxStamina => maxStamina;
         public bool IsDodging => _dodging;
 
+        public bool TrySpendStamina(float amount)
+        {
+            if (amount <= 0f) return true;
+            if (_stamina < amount) return false;
+            _stamina -= amount;
+            _lastSpend = Time.time;
+            return true;
+        }
+
         private void Awake()
         {
             _controller = GetComponent<CharacterController>();
