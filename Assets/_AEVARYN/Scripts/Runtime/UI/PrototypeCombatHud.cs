@@ -11,6 +11,13 @@ namespace AEVARYN.UI
         [SerializeField] private PlayerDodgeController dodge;
         [SerializeField] private PlayerCombatActions actions;
         private GUIStyle _button, _label, _bar;
+
+        public void Configure(HealthComponent health, PlayerDodgeController dodgeController, PlayerCombatActions combatActions)
+        {
+            playerHealth = health;
+            dodge = dodgeController;
+            actions = combatActions;
+        }
         private void EnsureStyles()
         {
             if (_button != null) return;
