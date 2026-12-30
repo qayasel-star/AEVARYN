@@ -59,7 +59,7 @@ namespace AEVARYN.Bosses
    }
    AttackResolved?.Invoke(attack.attackId);
   }
-  private void OnPhaseChanged(int phaseNumber,BossPhaseDefinition phase)
-  {if(phase==null)return;damageMultiplier=Mathf.Max(0f,phase.damageMultiplier);nextAttackTime=Mathf.Min(nextAttackTime,Time.time+0.25f);}
+  private void OnPhaseChanged(int phaseNumber,BossPhase phase)
+  {if(phase==null)return;damageMultiplier=Mathf.Max(0f,phase.DamageMultiplier);nextAttackTime=Mathf.Min(nextAttackTime,Time.time+0.25f);}
  }
 }
