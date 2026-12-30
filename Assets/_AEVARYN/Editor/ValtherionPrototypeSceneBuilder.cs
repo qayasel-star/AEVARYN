@@ -92,8 +92,6 @@ namespace AEVARYN.EditorTools
             rig.SetTarget(player.transform, player.GetComponent<PrototypePlayerController>());
 
             var attackHud = new GameObject("PrototypeHUD");
-            var hud = attackHud.AddComponent<PrototypeAttackHud>();
-            hud.SetAttack(player.GetComponent<PrototypePlayerAttack>());
             var combatHud = attackHud.AddComponent<PrototypeCombatHud>();
             combatHud.Configure(playerHealth, player.GetComponent<PlayerDodgeController>(), combatActions);
 
