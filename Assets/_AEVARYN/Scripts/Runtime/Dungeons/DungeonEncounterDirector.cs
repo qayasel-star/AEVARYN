@@ -52,6 +52,7 @@ namespace AEVARYN.Dungeons
      var enemy=Instantiate(prefab,pos,Quaternion.identity,transform); alive.Add(enemy);
      var hp=enemy.GetComponentInChildren<HealthComponent>();
      if(hp!=null)hp.Died+=()=>{if(enemy!=null)alive.Remove(enemy);};
+     else alive.Remove(enemy);
     }
     while(alive.RemoveAll(x=>x==null)>0||alive.Count>0)yield return new WaitForSeconds(0.25f);
     yield return new WaitForSeconds(1f);
@@ -74,7 +75,7 @@ namespace AEVARYN.Dungeons
   private void Complete()
   {
    if(completed)return;completed=true;running=false;
-   if(exitGate!=null)exitGate.enabled=false;
+   if(exitGate!=null)exitGate.enabled=true;
    onDungeonCompleted?.Invoke();DungeonCompleted?.Invoke();
   }
  }
