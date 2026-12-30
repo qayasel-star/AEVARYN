@@ -26,7 +26,7 @@ namespace AEVARYN.World
         [SerializeField] private RegionSpawnEntry[] entries;
         [SerializeField] private bool spawnOnStart = true;
         private readonly Dictionary<string, List<GameObject>> _alive = new Dictionary<string, List<GameObject>>();
-        private readonly Dictionary<string, Coroutine> _respawns = new Dictionary<string, Coroutine>();
+
 
         private void Start()
         {
@@ -84,14 +84,12 @@ namespace AEVARYN.World
         {
             if (instance != null) _alive[entry.contentId].Remove(instance);
             if (entry.respawnSeconds <= 0f) return;
-            if (_respawns.ContainsKey(entry.contentId)) return;
-            _respawns[entry.contentId] = StartCoroutine(RespawnAfter(entry));
+            StartCoroutine(RespawnAfter(entry));
         }
 
         private IEnumerator RespawnAfter(RegionSpawnEntry entry)
         {
             yield return new WaitForSeconds(entry.respawnSeconds);
-            _respawns.Remove(entry.contentId);
             Prune(entry.contentId);
             if (_alive[entry.contentId].Count < entry.maxAlive &&
                 playerLevel >= entry.minPlayerLevel && playerLevel <= entry.maxPlayerLevel)
@@ -106,9 +104,7 @@ namespace AEVARYN.World
 
         private void OnDestroy()
         {
-            foreach (var routine in _respawns.Values)
-                if (routine != null) StopCoroutine(routine);
-            _respawns.Clear();
+
         }
     }
 }
